@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utatte"
+version = "0.1.0"
+description = "Annotate, learn and automatically detect singing techniques (vibrato, shakuri, kobushi, ganari, falsetto, ...)"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "soxr>=0.3",
+    "librosa>=0.10",
+    "transformers>=4.40",
+    "huggingface_hub>=0.23",
+    "safetensors>=0.4",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
+    "onnxruntime>=1.17",
+    "fugashi>=1.3",
+    "unidic-lite>=1.0.8",
+    "pypinyin>=0.51,<1",
+    "syllabreak>=0.20.1,<0.21",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[project.scripts]
+utatte = "utatte.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["utatte*"]
+
+[tool.setuptools.package-data]
+"utatte.lyrics" = ["mhyph.txt.gz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
