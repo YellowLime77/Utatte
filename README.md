@@ -29,7 +29,7 @@
   <a href="#licences">licences</a>
 </sub></p>
 
-Utatte is about singing technique: the scoop up into a note (shakuri), the small turn inside one (kobushi), vibrato, falls, breaths, falsetto, vocal fry. You mark them by ear in the Studio and train a detector on what you marked. The Analyzer then finds them in other vocal tracks and puts a symbol for each one on the lyrics. Rule-based detectors cover the pitch ornaments before you've marked anything.
+Utatte is about singing technique: the scoop up into a note (shakuri), the small turn inside one (kobushi), vibrato, slides, breaths, falsetto, vocal fry, etc.. You mark them by ear in the Studio and train a detector on what you marked. The Analyzer then finds them in other vocal tracks and puts a symbol for each one on the lyrics. Rule-based detectors cover the pitch ornaments before you've marked anything.
 
 It runs as one local web app (`http://127.0.0.1:8750`) with three workspaces:
 
