@@ -1,14 +1,43 @@
-# 歌って Utatte
+<p align="center">
+  <img src=".github/readme/turtle.png" width="148" alt="">
+</p>
 
-Annotate singing techniques, train a detector on your annotations, and see the techniques marked on the lyrics of any vocal track.
+<h1 align="center">歌って · utatte</h1>
 
-Three parts, one local web app (`http://127.0.0.1:8750`):
+<p align="center"><em>for everything a singer does that the sheet music leaves out</em></p>
 
-| Part | Where | What it does |
-| --- | --- | --- |
-| Annotation studio | **Studio** | Spectrogram + pitch contour + detected notes + waveform + aligned lyrics, pitch overlays, timbre regions and selectable technique lanes. One listening pass for the lyrics, then one per technique; Cubase-style keys, slowed pitch-preserving playback, loops, undo/redo, autosave, rule/model suggestions to accept or reject. |
-| Detector (training + inference) | **Models**, `utatte train`, `utatte analyze` | Frame-level multi-label detector (spectrogram CNN + pitch/voice-quality descriptors + MERT + Conformer), tuned on held-out singers/songs and scored on a separate test set. Rule-based pitch-ornament detectors work with no training data. |
-| User app | **Analyzer** | Pick a vocal track (+ lyrics). Get the lyrics with a symbol per technique, karaoke-style highlighting synced to playback, and the timeline with pitch, spectrogram and technique lanes. Export, adjust sensitivity, or send to the studio to correct. |
+<p align="center">
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-86e3c3?logo=python&logoColor=white&labelColor=11151b">
+  <img alt="PyTorch with CUDA" src="https://img.shields.io/badge/pytorch-CUDA-86e3c3?logo=pytorch&logoColor=white&labelColor=11151b">
+  <img alt="React 19" src="https://img.shields.io/badge/react-19-86e3c3?logo=react&logoColor=white&labelColor=11151b">
+  <img alt="FastAPI" src="https://img.shields.io/badge/fastapi-local_server-86e3c3?logo=fastapi&logoColor=white&labelColor=11151b">
+  <img alt="Lyrics in Japanese, English and Mandarin" src="https://img.shields.io/badge/lyrics-ja_%C2%B7_en_%C2%B7_zh-86e3c3?labelColor=11151b">
+</p>
+
+<p align="center">
+  <img src=".github/readme/demo.gif" alt="The Analyzer playing a separated lead vocal: a pitch line over the spectrogram, coloured where vibrato, shakuri, falls and slides were detected, with one lane per technique underneath. Clicking a kobushi mark opens its card with timing, confidence and source.">
+</p>
+
+<p align="center"><sub>
+  <a href="#quick-start-windows">quick start</a> ·
+  <a href="#studio">studio</a> ·
+  <a href="#lyrics-and-readings">lyrics</a> ·
+  <a href="#typical-workflow">workflow</a> ·
+  <a href="#how-the-detector-works">the detector</a> ·
+  <a href="#measured-results">results</a> ·
+  <a href="#command-line">cli</a> ·
+  <a href="#licences">licences</a>
+</sub></p>
+
+Utatte is about singing technique: the scoop up into a note (shakuri), the small turn inside one (kobushi), vibrato, falls, breaths, falsetto, vocal fry. You mark them by ear in the Studio and train a detector on what you marked. The Analyzer then finds them in other vocal tracks and puts a symbol for each one on the lyrics. Rule-based detectors cover the pitch ornaments before you've marked anything.
+
+It runs as one local web app (`http://127.0.0.1:8750`) with three workspaces:
+
+| Workspace | What you do there |
+| --- | --- |
+| **Studio** | Annotate a clip one listening pass at a time: lyrics first, then one pass per technique. Spectrogram, pitch contour, detected notes, waveform and aligned lyrics share one timeline, with a lane per technique. Cubase-style keys, slowed playback that keeps pitch, loops, undo/redo, autosave, and suggestions from the rules or a model to accept or reject. |
+| **Models** | Train the frame-level, multi-label detector (spectrogram CNN + pitch and voice-quality descriptors + MERT + Conformer). It is tuned on held-out singers or songs and scored once on a separate test set. Also from the command line: `utatte train`, `utatte analyze`. |
+| **Analyzer** | Give it a vocal track and, optionally, its lyrics. You get the lyrics with a symbol on each technique, karaoke highlighting synced to playback, and the timeline with pitch, spectrogram and technique lanes. Export, adjust sensitivity, or send the result to the Studio to correct it. |
 
 ## Quick start (Windows)
 
