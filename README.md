@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src=".github/readme/demo.gif" alt="The Analyzer playing a separated lead vocal: a pitch line over the spectrogram, coloured where vibrato, shakuri, falls and slides were detected, with one lane per technique underneath. Clicking a kobushi mark opens its card with timing, confidence and source.">
+  <img src=".github/readme/demo.gif" alt="The Studio playing ten seconds of an annotated vocal: a pitch line over the spectrogram, with one lane each for vibrato, fall, bend up, slide, hiccup, falsetto, breath and belt underneath. Clicking the belt mark opens it in the inspector with its start, end and length.">
 </p>
 
 <p align="center"><sub>
