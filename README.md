@@ -2,9 +2,12 @@
   <img src=".github/readme/turtle.png" width="148" alt="">
 </p>
 
-<h1 align="center">歌って · utatte</h1>
+<h1 align="center"><ruby>歌<rp>(</rp><rt>うた</rt><rp>)</rp></ruby>って · utatte</h1>
 
-<p align="center"><em>for everything a singer does that the sheet music leaves out</em></p>
+<p align="center">
+  <i>godan verb, te-form of <a href="https://jisho.org/search/%E6%AD%8C%E3%81%A3%E3%81%A6">歌う</a></i><br>
+  <b>1.</b> to sing&ensp; <b>2.</b> to sing of (love, beauty, etc.) in a poem
+</p>
 
 <p align="center">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-86e3c3?logo=python&logoColor=white&labelColor=11151b">
